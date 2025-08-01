@@ -1,8 +1,11 @@
 const redux = require('redux')
 const createStore = redux.createStore
+const bindActionCreators = redux.bindActionCreators
 
 const CAKE_ORDER = "CAKE_ORDER";
-const CAKE_RESTOCKED ="CAKE_RESTOCKED";
+const CAKE_RESTOCKED = "CAKE_RESTOCKED";
+const ICECREAM_ORDER = "ICECREAM_ORDER";
+const ICECREAM_RESTOCKED = "ICECREAM_RESTOCKED"
 
 
 function orderCake(){
@@ -19,15 +22,34 @@ function restokeCake(qty = 1){
 	}
 }
 
-const initialState = {
-	numOfCakes: 10,
+function orderIcecream(qty = 1) {
+	return {
+		type: ICECREAM_ORDER,
+		payload: qty
+	}
 }
 
+function restokeIceCream(qty = 1){
+	return{
+		type: ICECREAM_RESTOCKED,
+		payload: qty
+	}
+}
+
+
+const initialCakeState = {
+	numOfCakes: 10,
+	numOfIceCreams: 20,
+}
+
+const initiaIceCreamlState = {
+	numOfIceCreams: 20,
+}
 
 //reducer
 // (prevState, action) => newState;
 
-const reducer = (state = initialState, action)=>{
+const reducerCake = (state = initialState, action)=>{
 	switch(action.type){
 		case CAKE_ORDER:
 			return{
@@ -44,15 +66,52 @@ const reducer = (state = initialState, action)=>{
 	}
 }
 
+
+const reducerIceCream = (state = initialState, action)=>{
+	switch(action.type){
+		case ICECREAM_ORDER:
+			return{
+				...state,
+				numOfIceCreams: state.numOfIceCreams - 1,
+			}
+		case ICECREAM_RESTOCKED:
+			return {
+				...state,
+				numOfIceCreams: state.numOfIceCreams + action.payload,
+			}
+		default:
+			return state			
+	}
+}
+
+
 const store = createStore(reducer)
 console.log("initial state", store.getState())
 //console.log("initial state", store)
 
 const unsubscribe = store.subscribe(() => console.log("Updated value", store.getState()))
 
+/*store.dispatch(orderCake())
 store.dispatch(orderCake())
 store.dispatch(orderCake())
-store.dispatch(orderCake())
-store.dispatch(restokeCake(2))
+store.dispatch(restokeCake(2))*/
+
+const action = bindActionCreators({
+	orderCake,
+	restokeCake,
+	orderIcecream,
+	restokeIceCream
+}, store.dispatch)
+
+action.orderCake()
+action.orderCake()
+action.orderCake()
+action.restokeCake(6)
+action.orderIcecream()
+action.orderIcecream()
+action.orderIcecream()
+action.restokeIceCream(4)
+
+
 
 unsubscribe()
