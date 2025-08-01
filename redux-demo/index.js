@@ -1,6 +1,7 @@
 const redux = require('redux')
 const createStore = redux.createStore
 const bindActionCreators = redux.bindActionCreators
+const combineReducers = redux.combineReducers
 
 const CAKE_ORDER = "CAKE_ORDER";
 const CAKE_RESTOCKED = "CAKE_RESTOCKED";
@@ -39,7 +40,6 @@ function restokeIceCream(qty = 1){
 
 const initialCakeState = {
 	numOfCakes: 10,
-	numOfIceCreams: 20,
 }
 
 const initiaIceCreamlState = {
@@ -49,7 +49,7 @@ const initiaIceCreamlState = {
 //reducer
 // (prevState, action) => newState;
 
-const reducerCake = (state = initialState, action)=>{
+const reducerCake = (state = initialCakeState, action)=>{
 	switch(action.type){
 		case CAKE_ORDER:
 			return{
@@ -67,7 +67,7 @@ const reducerCake = (state = initialState, action)=>{
 }
 
 
-const reducerIceCream = (state = initialState, action)=>{
+const reducerIceCream = (state = initiaIceCreamlState, action)=>{
 	switch(action.type){
 		case ICECREAM_ORDER:
 			return{
@@ -84,8 +84,12 @@ const reducerIceCream = (state = initialState, action)=>{
 	}
 }
 
+const rootReducer = combineReducers({
+	cake: reducerCake,
+	iceCream: reducerIceCream
+})
 
-const store = createStore(reducer)
+const store = createStore(rootReducer)
 console.log("initial state", store.getState())
 //console.log("initial state", store)
 
