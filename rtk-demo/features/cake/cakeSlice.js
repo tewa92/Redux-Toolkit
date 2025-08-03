@@ -1,16 +1,16 @@
-const createSlice = require("@reduxjs/toolkit")
+const createSlice = require("@reduxjs/toolkit").createSlice
 
-const initialValue = {
-	numOfCakes = 10
+const initialState = {
+	numOfCakes: 10
 }
 
-const cakeSlice = createSlice({
+const cakeSlice = createSlice ({
 	name: "cake",
-	initialValue,
+	initialState,
 	reducers: {
 		ordered: (state) => {
 			state.numOfCakes--
-		}
+		},
 		restoked: (state, action) =>{
 			state.numOfCakes += action.payload
 		}
