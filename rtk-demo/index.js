@@ -4,9 +4,7 @@ const iceCreamActions = require("./features/iceCream/iceCreamSlice").iceCreamAct
 
 
 console.log("initial value", store.getState())
-const unsubscribe = store.subscribe(() => {
-	console.log("Update state", store.getState())
-})
+const unsubscribe = store.subscribe(() => {})
 
 store.dispatch(cakeActions.ordered())
 store.dispatch(cakeActions.ordered())
