@@ -4,8 +4,8 @@ const bindActionCreators = redux.bindActionCreators
 const combineReducers = redux.combineReducers
 const applyMiddleware = redux.applyMiddleware
 
-const reduxLogger = require("redux-logger");
-const logger = reduxLogger.createLogger();
+//const reduxLogger = require("redux-logger");
+//const logger = reduxLogger.createLogger();
 
 
 const CAKE_ORDER = "CAKE_ORDER";
@@ -84,6 +84,11 @@ const reducerIceCream = (state = initiaIceCreamlState, action)=>{
 				...state,
 				numOfIceCreams: state.numOfIceCreams + action.payload,
 			}
+		case CAKE_ORDER:
+			return{
+				...state,
+				numOfIceCreams: state.numOfIceCreams - action.payload
+			}
 		default:
 			return state			
 	}
@@ -94,11 +99,12 @@ const rootReducer = combineReducers({
 	iceCream: reducerIceCream
 })
 
-const store = createStore(rootReducer, applyMiddleware(logger))
+const store = createStore(rootReducer)
 console.log("initial state", store.getState())
-//console.log("initial state", store)
 
-const unsubscribe = store.subscribe(() => {})
+const unsubscribe = store.subscribe(() => {
+	console.log("updated value", store.getState())
+})
 
 /*store.dispatch(orderCake())
 store.dispatch(orderCake())

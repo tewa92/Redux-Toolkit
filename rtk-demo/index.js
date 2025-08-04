@@ -1,12 +1,18 @@
 const store = require("./app/store")
 const cakeActions = require("./features/cake/cakeSlice").cakeActions
 const iceCreamActions = require("./features/iceCream/iceCreamSlice").iceCreamActions
+const fetchUsers = require("./features/user/userSlice").fetchUsers
 
 
 console.log("initial value", store.getState())
-const unsubscribe = store.subscribe(() => {})
+const unsubscribe = store.subscribe(() => {
+	console.log("Updated store", store.getState())
+})
 
-store.dispatch(cakeActions.ordered())
+
+store.dispatch(fetchUsers())
+
+/*store.dispatch(cakeActions.ordered())
 store.dispatch(cakeActions.ordered())
 store.dispatch(cakeActions.ordered())
 store.dispatch(cakeActions.restoked(2))
@@ -16,6 +22,4 @@ store.dispatch(iceCreamActions.ordered())
 store.dispatch(iceCreamActions.ordered())
 store.dispatch(iceCreamActions.restoked(2))
 
-
-
-unsubscribe()
+unsubscribe()*/
